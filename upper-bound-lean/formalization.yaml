@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound on the Stanley-Wilf Growth Rate of Av(1324) (C_30a <= 3217999/250000)"
+  description: >-
+    A Lean formalization of the bound |Av_n(1324)| <= C * (3217999 / 250000)^n
+    for some C > 0 and every natural number n (teorth/optimizationproblems
+    constant 30a). The proof combines weighted domino enumeration, the
+    eighth-moment Hölder inequality approach of Tiruviluamala and Wright, and
+    a 512-state reverse-DFA contraction certificate checked by the Lean kernel.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A05"
+    - "05A16"
+
+sources:
+  - title: "A structural characterisation of Av(1324) and new bounds on its growth rate"
+    authors:
+      - "David Bevan"
+      - "Robert Brignall"
+      - "Andrew Elvey Price"
+      - "Jay Pantone"
+    id: "doi:10.1016/j.ejc.2020.103115"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.ejc.2020.103115"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [BBEPP2017], European Journal of Combinatorics 88 (2020), 103115.
+      Introduces the domino decomposition, arch systems, base generating
+      function framework, and the 13.5 peer-reviewed upper bound.
+  - title: "Shuffle automata and the growth of 1324-avoiding permutations"
+    authors:
+      - "Robert Brignall"
+    id: "arXiv:2610.02535"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.02535"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [Bri2026], Oct 2026. No code reused. Studies the bivariate internal-point
+      and run-weighted domino generating function D(z; x, y); the registry
+      listed 13.167248 as its unstarred upper bound on 2026-12-18.
+  - title: "The growth rate of 1324-avoiding permutations is between 32/3 and 12.994"
+    authors:
+      - "Qiyuan (Alex) Gu"
+    id: "doi:10.5281/zenodo.25218745"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25218745"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [Gu2026], Dec 2026. No code reused (companion MIT-licensed repository at
+      https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/0292ca7f6a8c74dbb72514dcba1b4a377e600abb/stanley-wilf-1324).
+      Introduces the greedy double-interleave factorization, L^p Hölder
+      decoupling (p = 6, giving 12.994*), and the single-catalytic-variable
+      domino parameterization R = z(xy + (2+x)R + 3R^2 + R^3/y).
+  - title: "Improved upper bound C_30a < 321913/25000 = 12.87652* via eighth-moment Hölder decomposition"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/stanley-wilf-1324-c30a/tree/77de8f6609c6b86bafc15bbbd6d0e882aebec990"
+    type: "other"
+    location: "https://github.com/theslyprofessor/stanley-wilf-1324-c30a/tree/77de8f6609c6b86bafc15bbbd6d0e882aebec990"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [Tir2026-30a], Dec 2026 (teorth/optimizationproblems PR #1069). No code
+      reused. Introduces the eighth-moment three-factor Hölder decomposition
+      and joint L^8 single-step Minkowski operator (< 321913/25000 = 12.87652*).
+  - title: "Stanley-Wilf upper bound for 1324 of 12.8738060303*"
+    authors:
+      - "D. Wright"
+    id: "https://github.com/d3lefts/d3lefts/blob/b8fcbf6630ff5df658d1625fca9444e6c167b18b/research/optimization-constants/2026-12-17/replays-g/30a.zip"
+    type: "other"
+    location: "https://github.com/d3lefts/d3lefts/blob/b8fcbf6630ff5df658d1625fca9444e6c167b18b/research/optimization-constants/2026-12-17/replays-g/30a.zip"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [NW2026-30aR2], Dec 2026 (teorth/optimizationproblems PR #1048). No code
+      reused. Extends Tiruviluamala's eighth-moment method to < 12.8738060303*.
+  - title: "Exact Rational Upper Bound C_30 < 128971/10000 = 12.8971 for 1324-Avoiding Permutations via a Joint L^7 Block-Minkowski Operator"
+    authors:
+      - "Sonny"
+    id: "https://github.com/SonnyChecksIn/stanley-wilf-1324-30a-ub/tree/095bed46fdd00c923495a88117d82efa15678885"
+    type: "other"
+    location: "https://github.com/SonnyChecksIn/stanley-wilf-1324-30a-ub/tree/095bed46fdd00c923495a88117d82efa15678885"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      [Son2026-30a-ub], Dec 2026. Joint L^7(u, v) Block-Minkowski operator on
+      512 states (< 12.8971*).
+  - title: "A 65,536-state certificate for the 1324 Stanley-Wilf upper bound"
+    authors:
+      - "D. Wright"
+    id: "https://github.com/d3lefts/d3lefts/tree/2222d1e8f96ae0042bdf81719346c5535c78a108/research/optimization-constants/2026-12-16/30a"
+    type: "other"
+    location: "https://github.com/d3lefts/d3lefts/tree/2222d1e8f96ae0042bdf81719346c5535c78a108/research/optimization-constants/2026-12-16/30a"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      [NW2026-30a], Dec 2026. Seventh-moment finite-state certificate
+      (< 1292543/100000 = 12.92543*).
+  - title: "Double-Sided Exact Rational Bounds for the Stanley-Wilf Limit of 1324-Avoiding Permutations"
+    authors:
+      - "Reid Ryo Kawane"
+    id: "doi:10.5281/zenodo.25244580"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25244580"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      [Kaw2026-30a], Dec 2026. Seventh-moment Hölder reduction with a
+      4,096-state Block-Minkowski automaton (< 64657/5000 = 12.9314*).
+  - title: "A new record for 1324-avoiding permutations"
+    authors:
+      - "Miklós Bóna"
+    id: "doi:10.1007/s40879-014-0020-6"
+    type: "paper"
+    location: "https://doi.org/10.1007/s40879-014-0020-6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      [B14b], European Journal of Mathematics 1 (2015), 198-206 (13.74 upper bound).
+  - title: "Excluded permutation matrices and the Stanley-Wilf conjecture"
+    authors:
+      - "Adam Marcus"
+      - "Gábor Tardos"
+    id: "doi:10.1016/j.jcta.2004.04.002"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jcta.2004.04.002"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Journal of Combinatorial Theory, Series A 107 (2004), 153-160. Proves
+      finiteness of Stanley-Wilf limits for every permutation pattern.
+  - title: "On the Stanley-Wilf conjecture for the number of permutations avoiding a given pattern"
+    authors:
+      - "Richard Arratia"
+    id: "doi:10.37236/1477"
+    type: "paper"
+    location: "https://doi.org/10.37236/1477"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Electronic Journal of Combinatorics 6 (1999), N1. Proves existence of
+      the Stanley-Wilf limit via supermultiplicativity.
+  - title: "Optimization Problems: Constant 30a (Stanley-Wilf limit for 1324-avoiding permutations)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/30a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/30a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    The proof closure consists of Solution.lean and the 26 modules under C30aV2/.
+    Challenge.lean (Comparator placeholder sorry), C30aV2.lean (aggregator), and
+    audit_axioms.lean (optional axiom print) are excluded.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Parameter search and 512-state reverse-DFA table generation were run
+        offline (search scripts are not distributed in this repository). AI
+        assistance was used in authoring the Lean 4 formalization and metadata.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states the existential exponential bound
+    exists C > 0, forall n : Nat, |Av_n(1324)| <= C * (3217999 / 250000)^n
+    without defining the Stanley-Wilf limit in Lean. Together with Arratia
+    (1999), this implies C_30a <= 3217999 / 250000 = 12.871996.
+
+review:
+  status: "unreviewed"
