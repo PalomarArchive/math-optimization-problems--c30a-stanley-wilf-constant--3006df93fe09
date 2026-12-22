@@ -159,8 +159,8 @@ related_formalizations:
     note: "Sibling Lean 4.36.0 formalization by the same author proving the upper bound C_30a <= 3217999/250000 = 12.871996."
   - name: "C30aBoundsCore.lean (in Zenodo 25244580)"
     id: "doi:10.5281/zenodo.25244580"
-    relationship: "adapts"
-    note: "Standalone zero-Mathlib Lean 4.35.0 algebraic core accompanying [Kaw2026-30a]."
+    relationship: "independent"
+    note: "Standalone zero-Mathlib Lean 4.35.0 algebraic core accompanying [Kaw2026-30a]; consulted as background literature only, no Lean code was copied or adapted."
 
 status:
   scope: >-
@@ -187,10 +187,16 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Parameter optimization, 8-point moment LP certificates, and exact
-        integer interval tables for sizes m <= 7 and m = 8..135 were generated
-        offline (scripts are not distributed in this repository). AI assistance
-        was used in authoring the Lean 4 formalization and metadata.
+        Automated tooling performed offline parameter optimization, 8-point
+        moment LP certificate generation, exact integer interval table
+        construction for sizes m <= 7 and m = 8..135 (search scripts are not
+        distributed in this repository), and drafting of the Lean 4.36.0
+        formalization and metadata. G. Du set the target bound and
+        formalization scope, verified statement fidelity in Challenge.lean
+        against constants/30a.md, checked the provenance notes against prior
+        literature, audited the sorry-free Solution closure and standard-axiom
+        footprint, and reviewed the final kernel verification results. No Lean
+        code is imported from external repositories.
 
 fidelity:
   divergences: >-
