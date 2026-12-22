@@ -1,6 +1,9 @@
-# An Upper Bound of `12.871996` for the Growth Rate of `Av(1324)`
+# Bounds for the Growth Rate of `Av(1324)` (`C_30a`: `10.753 <= C_30a <= 12.871996`)
 
-[`upper-bound-lean/`](upper-bound-lean/) proves `solution : Av1324C30aUB.TargetStatement`, showing that there exists $C > 0$ such that $\lvert\operatorname{Av}_n(1324)\rvert \le C \cdot (3217999/250000)^n$ for all $n \in \mathbb{N}$, hence $C_{30a} \le 3217999/250000 = 12.871996$ for [`teorth/optimizationproblems` constant `30a`](https://teorth.github.io/optimizationproblems/constants/30a.html) (see [`upper-bound-lean/README.md`](upper-bound-lean/README.md)).
+This repository contains two Lean 4.36.0 (`Mathlib v4.36.0`) formalizations for [`teorth/optimizationproblems` constant `30a`](https://teorth.github.io/optimizationproblems/constants/30a.html):
+
+- **Lower bound ([`lower-bound-lean/`](lower-bound-lean/))**: proves `solution : Av1324C30aLB.TargetStatement`, showing that for every $0 < r < 10753/1000$, $r^n \le \lvert\operatorname{Av}_n(1324)\rvert$ for all sufficiently large $n$, implying $C_{30a} \ge 10753/1000 = 10.753$ given existence of the Stanley–Wilf limit (see [`lower-bound-lean/README.md`](lower-bound-lean/README.md)).
+- **Upper bound ([`upper-bound-lean/`](upper-bound-lean/))**: proves `solution : Av1324C30aUB.TargetStatement`, showing that there exists $C > 0$ such that $\lvert\operatorname{Av}_n(1324)\rvert \le C \cdot (3217999/250000)^n$ for all $n \in \mathbb{N}$, hence $C_{30a} \le 3217999/250000 = 12.871996$ (see [`upper-bound-lean/README.md`](upper-bound-lean/README.md)).
 
 ## Selected Upper Bounds (as of 2026-12-18)
 
@@ -33,7 +36,7 @@ lake env lean audit_axioms.lean
 
 ## Integrity
 
-`SHA256SUMS.txt` at the repository root covers all tracked files except itself; `upper-bound-lean/SHA256SUMS.txt` covers all tracked files inside `upper-bound-lean/` except itself.
+`SHA256SUMS.txt` at the repository root covers all tracked files except itself; each subpackage (`lower-bound-lean/`, `upper-bound-lean/`) also maintains its own `SHA256SUMS.txt`.
 
 ## AI Assistance
 

@@ -12,7 +12,7 @@ def Av1324C30aLB.TargetStatement : Prop :=
 
 where `Av1324C30aLB.Avoids1324 σ` asserts that a permutation `σ : Equiv.Perm (Fin n)` has
 no indices $i < j < k < l$ with $\sigma(i) < \sigma(k) < \sigma(j) < \sigma(l)$.
-Together with Arratia's existence theorem (1999) and Marcus–Tardos finiteness (2004),
+Together with Arratia's existence theorem (1999),
 this implies $C_{30a} = \lim_{n \to \infty} \lvert\operatorname{Av}_n(1324)\rvert^{1/n} \ge 10753 / 1000 = 10.753$.
 
 `Challenge.lean` defines `Avoids1324`, `instDecidableAvoids1324`, and `TargetStatement`,
@@ -22,21 +22,18 @@ and states `solution` with the single intentional Comparator placeholder `sorry`
 ## Provenance and Prior Bounds
 
 The proof adapts the descending $\operatorname{Av}(213)/\operatorname{Av}(132)$ plane-forest
-staircase, Galton–Watson leaf insertion, Harris spectral separation, and domino density
+staircase, Galton–Watson leaf insertion, Harris-inequality finiteness of `Z_enn`, and domino density
 contradiction introduced by Qiyuan (Alex) Gu (`[Gu2026]`, `32/3*`, `doi:10.5281/zenodo.25218745`),
 the $q$-parametrized multi-point moment linear program and geometric tail contraction of
 Reid Ryo Kawane (`[Kaw2026-30a]`, `21451/2000 = 10.7255*`, `doi:10.5281/zenodo.25244580`),
 and the right-spine transfer bound $\Psi(t) = (1-k)/(1-2k)$ of Nakul Tiruviluamala
 (`[Tir2026-30a-v2]`, `21489/2000 = 10.7445*`), building on the domino decomposition of
-Bevan, Brignall, Elvey Price, and Pantone (`[BBEPP2017]`, `10.27`,
+Bevan, Brignall, Elvey Price, and Pantone (`[BBEPP2017]` (arXiv 2017), `10.27`,
 `doi:10.1016/j.ejc.2020.103115`). No external code is reused.
 
-This formalization extends the small-forest exact subtraction through size $m \le 7$
-(all $626$ plane forests across sizes $0 \le m \le 7$, including all $C_7 = 429$
-size-$7$ forests via depth-$1$ composition and paged mirror pairing), upgrades the moment
-LP to $8$ evaluation points across sizes $m = 8 \ldots 135$ with $K_t = 1169 / 5000$
-geometric tail closure for $m \ge 135$, and pairs a $7$-exponential domino density
-envelope with exact small-forest density lower bounds at $z = 1000 / 10753$.
+This formalization extends exact small-forest subtraction to all 626 forests of size
+$\le 7$; uses an 8-point moment LP on $m = 8 \ldots 135$; applies the tail bound
+$K_t = 1169 / 5000$ for $m \ge 135$; and uses 7 exponential weights at $z = 1000 / 10753$.
 
 Selected lower bounds on $C_{30a}$ (from `constants/30a.md`, December 2026; `*` marks
 limited independent verification; this formalization is likewise unreviewed):
@@ -65,14 +62,14 @@ limited independent verification; this formalization is likewise unreviewed):
 2. **Skew-Sum Reduction and Plane-Forest Staircases** (`Defs.lean`, `Interleaving.lean`,
    `ForestPerm.lean`, `Staircase.lean`, `StaircaseWeight.lean`):
    - `targetStatement_of_not_summable` uses skew-sum supermultiplicativity (`skewSum`)
-     and Fekete's subadditive limit argument to reduce `TargetStatement` to proving that
+     and a Fekete-type block argument to reduce `TargetStatement` to proving that
      $\sum_n \lvert\operatorname{Av}_n(1324)\rvert z_1^n$ diverges for every
      $z_1 > 1000 / 10753$.
    - Plane forests (`PlaneForest`) encode $\operatorname{Av}(213)$ and
      $\operatorname{Av}(132)$ cells with mirror-symmetric domino interleaving counts
      $f(T, U) = f(\bar{U}, \bar{T})$ and injective staircase embeddings into
      $\operatorname{Av}(1324)$.
-3. **Right-Spine Transfer and Harris Spectral Finiteness** (`LeafOps.lean`,
+3. **Right-Spine Transfer and Harris-Inequality Finiteness** (`LeafOps.lean`,
    `SpineMaps.lean`, `RightSpine.lean`, `Harris.lean`):
    - `prop_leaf` proves the leaf-addition lower bound $\theta H_z(S_1, S) \le H_z(S_1, S')$
      via right-spine transfer injections (`RightSpine.lean`).
@@ -102,13 +99,13 @@ limited independent verification; this formalization is likewise unreviewed):
    `SmallForestCheck.lean`, `LPCheck.lean`, `CertSmallWLData.lean`,
    `CertSmallDualData.lean`, `CertSmallCheck.lean`, `CertLPData.lean`,
    `CertLP0..3.lean`, `CertFinalCheck.lean`, `Main.lean`):
-   - All interval arithmetic runs over arbitrary-precision `Int` scaled by
-     `S_INT = 10 ^ 12` (`IntervalCore.lean`), certified in the Lean kernel by
-     `decide +kernel`.
+   - Interval enclosures use `S_INT = 10 ^ 12` (`IntervalCore.lean`), certified in the
+     Lean kernel by `decide +kernel`; Y/LP tables in `CertFinalCheck.lean` and
+     `CertLPData.lean` use `10 ^ 9` / `10 ^ 8` fixed-point scales.
    - `CertSmallCheck.lean` certifies `smallWL_tables_sound`, `smallRhoDom_tables_sound`,
      and `checkMirrorPairing_sound` across all $626$ plane forests of size $m \le 7$.
    - `CertLP0.lean`..`CertLP3.lean` certify all $128 \times 8 = 1{,}024$ eight-point LP
-     inequalities across $m = 8 \ldots 135$ in four parallel shards.
+     inequalities across $m = 8 \ldots 135$ in four shards.
    - `CertFinalCheck.lean` certifies the geometric tail closure ($K_t = 1169 / 5000$,
      $m \ge 135$), the $7$ exponential density bounds (`cert_exp_density_0`..`6`),
      `cert_Zfinite_of_summable`, and the final strict margin (`cert_envelope_margin`),
@@ -119,7 +116,7 @@ limited independent verification; this formalization is likewise unreviewed):
 - `Solution.lean` proves `∀ r : ℝ, 0 < r → r < 10753 / 1000 → ∃ N : ℕ, ∀ n ≥ N, r ^ n ≤ |Av_n(1324)|`.
   The Stanley–Wilf limit $\lim_{n \to \infty} \lvert\operatorname{Av}_n(1324)\rvert^{1/n}$
   is not separately defined as a Lean constant; its existence follows from supermultiplicativity
-  (`skewSum` in `Defs.lean`, Arratia 1999) and finiteness from Marcus–Tardos (2004).
+  (`skewSum` in `Defs.lean`, Arratia 1999).
 - `Solution.lean` and all 29 modules under `Av1324C30aLB/` contain zero `sorry` and zero
   `native_decide`; `Challenge.lean` contains the single intentional Comparator `sorry`
   placeholder. `comparator.json` and `AxiomAudit.lean` provide Comparator configuration

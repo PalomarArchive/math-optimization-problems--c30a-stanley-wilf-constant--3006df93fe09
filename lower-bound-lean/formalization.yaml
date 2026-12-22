@@ -187,16 +187,10 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Automated tooling performed offline parameter optimization, 8-point
-        moment LP certificate generation, exact integer interval table
-        construction for sizes m <= 7 and m = 8..135 (search scripts are not
-        distributed in this repository), and drafting of the Lean 4.36.0
-        formalization and metadata. G. Du set the target bound and
-        formalization scope, verified statement fidelity in Challenge.lean
-        against constants/30a.md, checked the provenance notes against prior
-        literature, audited the sorry-free Solution closure and standard-axiom
-        footprint, and reviewed the final kernel verification results. No Lean
-        code is imported from external repositories.
+        Automated tooling generated the offline parameter optimization, 8-point
+        moment LP certificates, exact integer interval tables (m <= 7 and
+        m = 8..135; search scripts omitted), and Lean 4.36.0 formalization and
+        metadata. G. Du set scope, checked statement fidelity and provenance.
 
 fidelity:
   divergences: >-
@@ -204,8 +198,8 @@ fidelity:
     forall r : Real, 0 < r -> r < 10753 / 1000 -> exists N : Nat, forall n >= N,
     r^n <= |Av_n(1324)| without defining the Stanley-Wilf limit constant
     lim_{n -> inf} |Av_n(1324)|^{1/n} in Lean. Together with Arratia (1999)
-    (existence by supermultiplicativity, also mirrored by skewSum in Defs.lean)
-    and Marcus-Tardos (2004) (finiteness), this implies C_30a >= 10753/1000 = 10.753.
+    (existence by supermultiplicativity, also mirrored by skewSum in Defs.lean),
+    this implies C_30a >= 10753/1000 = 10.753.
 
 review:
   status: "unreviewed"
@@ -222,7 +216,7 @@ alignment:
       lean: "Av1324C30aLB.prop_leaf"
       module: "Av1324C30aLB.RightSpine"
       status: "proved"
-    - source: "Harris spectral finiteness of the bilateral partition sum Z_enn under subcritical summability"
+    - source: "Harris-inequality finiteness of the bilateral partition sum Z_enn under subcritical summability"
       lean: "Av1324C30aLB.prop_Zfinite"
       module: "Av1324C30aLB.Harris"
       status: "proved"
