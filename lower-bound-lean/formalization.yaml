@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower Bound on the Stanley-Wilf Growth Rate of Av(1324) (C_30a >= 10753/1000)"
+  description: >-
+    Lean 4.36.0 formalization proving that for every real number 0 < r < 10753/1000
+    there exists N such that r^n <= |Av_n(1324)| for all n >= N
+    (teorth/optimizationproblems constant 30a). The proof combines the descending
+    Av(213)/Av(132) plane-forest staircase, right-spine transfer leaf insertion,
+    Harris spectral separation, an 8-point moment LP over sizes m = 8..135 with
+    geometric tail closure at K_t = 1169/5000, exact small-forest density
+    subtraction across all 626 plane forests of size m <= 7, and a 7-exponential
+    domino Jensen contradiction verified inside the Lean kernel.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A05"
+    - "05A16"
+
+sources:
+  - title: "A structural characterisation of Av(1324) and new bounds on its growth rate"
+    authors:
+      - "David Bevan"
+      - "Robert Brignall"
+      - "Andrew Elvey Price"
+      - "Jay Pantone"
+    id: "doi:10.1016/j.ejc.2020.103115"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.ejc.2020.103115"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [BBEPP2017], European Journal of Combinatorics 88 (2020), 103115.
+      Introduces the domino decomposition, descending Av(213)/Av(132) staircase
+      framework, and the 10.27 peer-reviewed lower bound.
+  - title: "The growth rate of 1324-avoiding permutations is between 32/3 and 12.994"
+    authors:
+      - "Qiyuan (Alex) Gu"
+    id: "doi:10.5281/zenodo.25218745"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25218745"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [Gu2026], Dec 2026. No code reused. Introduces the plane-forest staircase
+      encoding, Galton-Watson leaf insertion, Harris spectral finiteness, and
+      exponential domino density contradiction yielding C_30a >= 32/3*.
+  - title: "Double-Sided Exact Rational Bounds for the Stanley-Wilf Limit of 1324-Avoiding Permutations"
+    authors:
+      - "Reid Ryo Kawane"
+    id: "doi:10.5281/zenodo.25244580"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25244580"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [Kaw2026-30a], Dec 2026. No code reused. Introduces the q-parametrized
+      multi-point moment LP, geometric tail contraction for m >= 135, small-forest
+      enumeration, and multi-exponential rational log-series contradiction yielding
+      C_30a >= 21451/2000 = 10.7255*.
+  - title: "Exact rational/integer certificate for C_30a (lower bound v2)"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_30a_lb_v2"
+    type: "other"
+    location: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_30a_lb_v2"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      [Tir2026-30a-v2], Dec 2026. No code reused. Introduces the right-spine
+      transfer bound Psi(t) = (1-k)/(1-2k) with 197 exact plane forests up to
+      size 6 and 6-point moment LP yielding C_30a >= 21489/2000 = 10.7445*.
+  - title: "A new lower bound for the growth rate of Av(1324)"
+    authors:
+      - "Charles C. Norton"
+    id: "arXiv:2608.20292"
+    type: "paper"
+    location: "https://arxiv.org/abs/2608.20292"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "[N2026], Sep 2026 (v3). Unstarred lower bound 10.412263."
+  - title: "Permutations avoiding 1324 and patterns in Lukasiewicz paths"
+    authors:
+      - "David Bevan"
+    id: "doi:10.1112/jlms/jdv020"
+    type: "paper"
+    location: "https://doi.org/10.1112/jlms/jdv020"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "[Bev], Journal of the London Mathematical Society 92 (2015), 105-122 (9.81 lower bound)."
+  - title: "On the Stanley-Wilf limit of 4231-avoiding permutations and a conjecture of Arratia"
+    authors:
+      - "Michael H. Albert"
+      - "Murray Elder"
+      - "Andrew Rechnitzer"
+      - "P. Westcott"
+      - "Mike Zabrocki"
+    id: "doi:10.1016/j.aam.2005.05.007"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.aam.2005.05.007"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "[AERWZ], Advances in Applied Mathematics 36 (2006), 96-105 (9.47 lower bound)."
+  - title: "The limit of a Stanley-Wilf sequence is not always rational, and layered patterns beat monotone patterns"
+    authors:
+      - "Miklos Bona"
+    id: "doi:10.1016/j.jcta.2004.07.014"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jcta.2004.07.014"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "[B05], Journal of Combinatorial Theory, Series A 110 (2005), 223-235 (9 lower bound)."
+  - title: "Excluded permutation matrices and the Stanley-Wilf conjecture"
+    authors:
+      - "Adam Marcus"
+      - "Gabor Tardos"
+    id: "doi:10.1016/j.jcta.2004.04.002"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jcta.2004.04.002"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Journal of Combinatorial Theory, Series A 107 (2004), 153-160. Proves finiteness of Stanley-Wilf limits."
+  - title: "On the Stanley-Wilf conjecture for the number of permutations avoiding a given pattern"
+    authors:
+      - "Richard Arratia"
+    id: "doi:10.37236/1477"
+    type: "paper"
+    location: "https://doi.org/10.37236/1477"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Electronic Journal of Combinatorics 6 (1999), N1. Proves existence of the Stanley-Wilf limit via supermultiplicativity."
+  - title: "Optimization Problems: Constant 30a (Stanley-Wilf limit for 1324-avoiding permutations)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/30a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/30a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Catalog accessed December 2026."
+
+related_formalizations:
+  - name: "c30a-stanley-wilf-constant (upper-bound-lean)"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000249&version=1"
+    relationship: "other"
+    note: "Sibling Lean 4.36.0 formalization by the same author proving the upper bound C_30a <= 3217999/250000 = 12.871996."
+  - name: "C30aBoundsCore.lean (in Zenodo 25244580)"
+    id: "doi:10.5281/zenodo.25244580"
+    relationship: "adapts"
+    note: "Standalone zero-Mathlib Lean 4.35.0 algebraic core accompanying [Kaw2026-30a]."
+
+status:
+  scope: >-
+    The proof closure consists of Solution.lean and the 29 modules under
+    Av1324C30aLB/. Challenge.lean (Comparator placeholder sorry) and
+    AxiomAudit.lean (optional axiom print) are excluded.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Parameter optimization, 8-point moment LP certificates, and exact
+        integer interval tables for sizes m <= 7 and m = 8..135 were generated
+        offline (scripts are not distributed in this repository). AI assistance
+        was used in authoring the Lean 4 formalization and metadata.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states the asymptotic exponential lower bound
+    forall r : Real, 0 < r -> r < 10753 / 1000 -> exists N : Nat, forall n >= N,
+    r^n <= |Av_n(1324)| without defining the Stanley-Wilf limit constant
+    lim_{n -> inf} |Av_n(1324)|^{1/n} in Lean. Together with Arratia (1999)
+    (existence by supermultiplicativity, also mirrored by skewSum in Defs.lean)
+    and Marcus-Tardos (2004) (finiteness), this implies C_30a >= 10753/1000 = 10.753.
+
+review:
+  status: "unreviewed"
+
+alignment:
+  namespace: "Av1324C30aLB"
+  statements:
+    - source: "For every 0 < r < 10753/1000, r^n <= |Av_n(1324)| for all sufficiently large n"
+      lean: "solution"
+      module: "Solution"
+      status: "proved"
+      note: "Equivalent to C_30a >= 10753/1000 once existence of the Stanley-Wilf limit is supplied."
+    - source: "Right-spine transfer leaf-addition lower bound on two-cell staircase weights"
+      lean: "Av1324C30aLB.prop_leaf"
+      module: "Av1324C30aLB.RightSpine"
+      status: "proved"
+    - source: "Harris spectral finiteness of the bilateral partition sum Z_enn under subcritical summability"
+      lean: "Av1324C30aLB.prop_Zfinite"
+      module: "Av1324C30aLB.Harris"
+      status: "proved"
+    - source: "Logarithmic moment lower bound from multi-point LP and small-forest subtraction"
+      lean: "Av1324C30aLB.prop_Mbound"
+      module: "Av1324C30aLB.MomentBound"
+      status: "proved"
+    - source: "Asymptotic exponential domino density upper bound near rho_dom = 4/27"
+      lean: "Av1324C30aLB.prop_density"
+      module: "Av1324C30aLB.DominoDensity"
+      status: "proved"
+    - source: "Domino Jensen contradiction from finite Z_enn and strict envelope margin"
+      lean: "Av1324C30aLB.domino_jensen_contradiction"
+      module: "Av1324C30aLB.DominoSmall"
+      status: "proved"
+
+acknowledgements: >-
+  Adapts the domino decomposition of Bevan, Brignall, Elvey Price, and Pantone
+  ([BBEPP2017]), the plane-forest staircase and Harris contradiction of Qiyuan
+  (Alex) Gu ([Gu2026]), the multi-point moment LP and geometric tail closure of
+  Reid Ryo Kawane ([Kaw2026-30a]), and the right-spine transfer bound of Nakul
+  Tiruviluamala ([Tir2026-30a-v2]).
